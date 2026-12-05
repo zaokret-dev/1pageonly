@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Payment | One Page Only</title>
-  <meta name="description" content="Pay for your One Page Only website securely with PayPal — Starter $550 or Pro + Local SEO $750. Prefer an invoice? Email or WhatsApp us." />
+  <meta name="description" content="Pay for your One Page Only website securely with PayPal in two steps — $200 when you approve your preview, the rest when your site is live. Prefer an invoice? Email or WhatsApp us." />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Pay for Your Website | One Page Only" />
   <meta property="og:url" content="https://1pageonly.com/pay" />
@@ -61,6 +61,12 @@
     .invoice-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.1rem; }
     .inv-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 170px; padding: 0.85rem 1.4rem; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border: 1.5px solid var(--gold); color: var(--gold); transition: background 0.2s, color 0.2s; }
     .inv-btn:hover { background: var(--btn); color: #fff; }
+    .steps { margin-top: 1.5rem; display: grid; gap: 1rem; }
+    .step { border-top: 1px solid var(--border); padding-top: 1.1rem; }
+    .step-head { display: flex; align-items: center; gap: 0.7rem; font-size: 1rem; font-weight: 800; color: var(--white); }
+    .step-num { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--btn); color: #fff; font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .step-note { margin-top: 0.4rem; font-size: 0.88rem; line-height: 1.55; color: var(--muted); font-weight: 600; }
+    .step .pay-btn { margin-top: 0.9rem; }
     .inv-btn.wa { border-color: #25d366; color: #25d366; }
     .inv-btn.wa:hover { background: #25d366; color: #0d0d0d; }
     .help { margin: 3rem auto 0; max-width: 560px; padding: 1.75rem; border: 1px solid rgba(154,57,4,0.25); background: rgba(154,57,4,0.05); font-size: 0.95rem; line-height: 1.7; color: var(--muted); font-weight: 600; }
@@ -99,21 +105,43 @@
 <main>
   <p class="eyebrow">Secure Payment</p>
   <h1>Pay for Your <span>Website</span></h1>
-  <p class="lead">Choose the plan we agreed on during our call. You'll be taken to PayPal to complete the payment securely.</p>
+  <p class="lead">You pay in two steps: <strong>$200 when you approve your preview</strong>, and <strong>the rest when your site is live</strong>. Choose your plan and the step you're at &mdash; you'll be taken to PayPal to pay securely.</p>
 
   <div class="plans">
     <div class="plan">
       <div class="plan-name">Starter Website</div>
       <div class="plan-price"><sup>$</sup>550</div>
-      <p class="plan-note">Professional 1-page website. Domain &amp; hosting included for the first year. One-time payment, no monthly fees.</p>
-      <a class="pay-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=onepagesuccess%40gmail.com&amp;currency_code=USD&amp;no_note=1&amp;no_shipping=1&amp;amount=550.00&amp;item_name=One%20Page%20Only%20-%20Starter%20Website" target="_blank" rel="noopener">Pay $550 with PayPal</a>
+      <p class="plan-note">Professional 1-page website. Domain &amp; hosting included for the first year. No monthly fees.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-head"><span class="step-num">1</span>When you approve your preview</div>
+          <p class="step-note">Includes registering your own domain name.</p>
+          <a class="pay-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=onepagesuccess%40gmail.com&amp;currency_code=USD&amp;no_note=1&amp;no_shipping=1&amp;amount=200.00&amp;item_name=One%20Page%20Only%20-%20Starter%20Website%20-%20Step%201%20%28preview%20approved%29" target="_blank" rel="noopener">Pay $200 with PayPal</a>
+        </div>
+        <div class="step">
+          <div class="step-head"><span class="step-num">2</span>When your site is live</div>
+          <p class="step-note">The rest, once your site is live on your domain.</p>
+          <a class="pay-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=onepagesuccess%40gmail.com&amp;currency_code=USD&amp;no_note=1&amp;no_shipping=1&amp;amount=350.00&amp;item_name=One%20Page%20Only%20-%20Starter%20Website%20-%20Step%202%20%28site%20live%29" target="_blank" rel="noopener">Pay $350 with PayPal</a>
+        </div>
+      </div>
     </div>
     <div class="plan featured">
       <div class="badge">Most Popular</div>
       <div class="plan-name">Pro + Local SEO</div>
       <div class="plan-price"><sup>$</sup>750</div>
-      <p class="plan-note">Up to 3 pages and advanced local SEO. Domain &amp; hosting included for the first year. One-time payment, no monthly fees.</p>
-      <a class="pay-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=onepagesuccess%40gmail.com&amp;currency_code=USD&amp;no_note=1&amp;no_shipping=1&amp;amount=750.00&amp;item_name=One%20Page%20Only%20-%20Pro%20%2B%20Local%20SEO" target="_blank" rel="noopener">Pay $750 with PayPal</a>
+      <p class="plan-note">Up to 3 pages and advanced local SEO. Domain &amp; hosting included for the first year. No monthly fees.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-head"><span class="step-num">1</span>When you approve your preview</div>
+          <p class="step-note">Includes registering your own domain name.</p>
+          <a class="pay-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=onepagesuccess%40gmail.com&amp;currency_code=USD&amp;no_note=1&amp;no_shipping=1&amp;amount=200.00&amp;item_name=One%20Page%20Only%20-%20Pro%20%2B%20Local%20SEO%20-%20Step%201%20%28preview%20approved%29" target="_blank" rel="noopener">Pay $200 with PayPal</a>
+        </div>
+        <div class="step">
+          <div class="step-head"><span class="step-num">2</span>When your site is live</div>
+          <p class="step-note">The rest, once your site is live on your domain.</p>
+          <a class="pay-btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=onepagesuccess%40gmail.com&amp;currency_code=USD&amp;no_note=1&amp;no_shipping=1&amp;amount=550.00&amp;item_name=One%20Page%20Only%20-%20Pro%20%2B%20Local%20SEO%20-%20Step%202%20%28site%20live%29" target="_blank" rel="noopener">Pay $550 with PayPal</a>
+        </div>
+      </div>
     </div>
   </div>
 

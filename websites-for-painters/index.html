@@ -444,7 +444,7 @@
     .faq-icon { font-size: 1.4rem; color: var(--gold); transition: transform 0.3s; flex-shrink: 0; }
     .faq-item.open .faq-icon { transform: rotate(45deg); }
     .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
-    .faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.75rem; }
+    .faq-item.open .faq-a { max-height: 700px; padding-bottom: 1.75rem; }
     .faq-a p { font-size: 0.98rem; line-height: 1.8; color: var(--muted); font-weight: 600; }
     @media (max-width: 768px) { .faq-intro { margin-bottom: 2rem; } .faq-q { padding: 1.35rem 0; } }
 
@@ -581,6 +581,13 @@
     .zoom-hint svg { width: 14px; height: 14px; }
     #trade-lb { --gold: #F08A3C; }
     @media (max-width: 600px) { .trade-hero-photo.portrait { max-width: 250px; margin: 0 auto; } }
+    .pay-steps { margin-top: 2rem; border: 1px solid var(--border); background: rgba(255,255,255,0.55); padding: 1.75rem 2rem; }
+    .pay-steps-title { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 1.1rem; }
+    .pay-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: ps; }
+    .pay-steps li { counter-increment: ps; position: relative; padding-left: 2.6rem; font-size: 0.95rem; line-height: 1.6; color: var(--white); font-weight: 600; }
+    .pay-steps li::before { content: counter(ps); position: absolute; left: 0; top: 0; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--btn); color: #fff; font-weight: 800; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; }
+    .pay-steps li strong { display: block; font-size: 1.05rem; font-weight: 800; }
+    @media (max-width: 760px) { .pay-steps { padding: 1.5rem 1.25rem; } .pay-steps ol { grid-template-columns: 1fr; gap: 1.1rem; } }
     .inv-btn.wa { color: #0F6B35; border-color: #0F6B35; }
     .hero-lead, .hero-note, .price-period, .pricing-note, .promise-card p, .cta-note, .addon-text, .addon-desc, .portfolio-tags, .trades-label, .solution-caption, .pay-banner-sub, .plan-note { font-weight: 600; }
     .pay-banner { background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3)); }
@@ -840,6 +847,14 @@
       </ul>
       <a href="#cta-bottom" class="price-btn solid">Get Started</a>
     </div>
+  </div>
+  <div class="pay-steps">
+    <div class="pay-steps-title">How you pay &middot; two simple steps</div>
+    <ol>
+      <li><strong>$0 up front</strong>We build your preview first. Ask for as many changes as you like.</li>
+      <li><strong>$200 when you approve</strong>Approve your preview and pay $200 &mdash; this also covers your own domain name.</li>
+      <li><strong>The rest when you go live</strong>In 1&ndash;3 days your site is live on your domain. Then pay the rest: $350 (Starter) or $550 (Pro).</li>
+    </ol>
   </div>
   <div class="addon" id="google-business-profile">
     <div class="addon-info">
