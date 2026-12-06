@@ -121,7 +121,7 @@
         "name": "When and how do I pay?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You pay in two steps, and nothing up front. First we build your preview, and you can ask for as many changes as you like. When you're happy with it and approve it, you pay $200 — this also covers registering your own domain name. Within 48 hours we launch the same site on your domain, and then you pay the rest: $350 for the Starter website or $550 for Pro + Local SEO. You can pay online with PayPal or by card through an invoice."
+          "text": "You pay in two steps, and nothing up front. First we build your preview, and you can ask for changes up to 10 times. When you're happy with it and approve it, you pay $200 — this also covers registering your own domain name. Within 48 hours we launch the same site on your domain, and then you pay the rest: $350 for the Starter website or $550 for Pro + Local SEO. You can pay online with PayPal or by card through an invoice."
         }
       },
       {
@@ -137,7 +137,7 @@
         "name": "How quickly will I start getting calls from my website?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It varies, but most clients start seeing organic traffic within 6–10 weeks. If you pair your site with a Google Business Profile (we can set one up for you as a $350 add-on), results often come even faster. Some clients receive their first call within the first five weeks."
+          "text": "Think of your website first as your presentation: when new customers hear your name or come across your business, it shows them who you are, what you do and how to reach you — and that alone helps you win jobs. More calls from Google come with time. The Starter website ($550) works mainly as that presentation, and more calls usually follow after about 12–16 weeks. The Pro + Local SEO website ($750) is built to be found, and it can start bringing in new customers little by little after about 10–15 weeks. Nobody can promise exact numbers or dates, but your site keeps working for you every day."
         }
       },
       {
@@ -153,7 +153,7 @@
         "name": "What if I'm not happy with the website?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We offer unlimited revisions until you're 100% satisfied. We send you a preview before going live, and you can request as many changes as you need. We don't consider the job done until you love it. Please note: once you give final approval and the site goes live, no further changes are included. If you'd like changes after the site is live — new photos, updated text, a new phone number and similar — each change is $100."
+          "text": "We send you a preview before going live, and you can request changes up to 10 times at no extra charge. We don't consider the job done until you're happy with it. Please note: once you give final approval and the site goes live, no further changes are included. If you'd like changes after the site is live — new photos, updated text, a new phone number and similar — each change is $100."
         }
       },
       {
@@ -639,17 +639,6 @@
     }
 
   
-.addon { margin-top: 2rem; border: 1px solid var(--border); border-left: 4px solid var(--gold); padding: 2.5rem 3rem; display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; align-items: center; }
-.addon-title { font-size: 1.5rem; margin: 0.6rem 0 0.8rem; line-height: 1.2; }
-.addon-text { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin: 0; font-weight: 600; }
-.addon-prices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.addon-price { border: 1px solid var(--border); padding: 1.4rem 1rem; text-align: center; display: flex; flex-direction: column; gap: 0.4rem; }
-.addon-num { font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--gold); }
-.addon-num sup { font-size: 0.5em; vertical-align: super; }
-.addon-num small { font-size: 0.4em; font-weight: 600; color: var(--muted); margin-left: 2px; }
-.addon-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.4; font-weight: 600; }
-@media (max-width: 760px) { .addon { grid-template-columns: 1fr; padding: 2rem 1.25rem; gap: 1.5rem; } }
-@media (max-width: 360px) { .addon-prices { grid-template-columns: 1fr; } }
 
     /* LIGHT THEME (blue + orange) */
     footer, .call-bar { --white: #ffffff; --muted: #E2E9F2; --border: rgba(255,255,255,0.1); }
@@ -658,6 +647,8 @@
     .call-bar .cb-call { background: var(--btn); color: #fff; }
     .how-num { color: var(--gold) !important; }
     .faq-a a { color: var(--gold); font-weight: 700; }
+    .price-expect { margin: -1.5rem 0 2rem; padding: 0.9rem 1rem; border-left: 3px solid var(--gold); background: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.55; color: var(--white); font-weight: 600; }
+    .price-expect strong { display: block; font-weight: 800; margin-bottom: 0.15rem; }
     .pay-steps { margin-top: 2rem; border: 1px solid var(--border); background: rgba(255,255,255,0.55); padding: 1.75rem 2rem; }
     .pay-steps-title { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 1.1rem; }
     .pay-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: ps; }
@@ -666,7 +657,7 @@
     .pay-steps li strong { display: block; font-size: 1.05rem; font-weight: 800; }
     @media (max-width: 760px) { .pay-steps { padding: 1.5rem 1.25rem; } .pay-steps ol { grid-template-columns: 1fr; gap: 1.1rem; } }
     .inv-btn.wa { color: #0F6B35; border-color: #0F6B35; }
-    .hero-lead, .hero-note, .price-period, .pricing-note, .promise-card p, .cta-note, .addon-text, .addon-desc, .portfolio-tags, .trades-label, .solution-caption, .pay-banner-sub, .plan-note { font-weight: 600; }
+    .hero-lead, .hero-note, .price-period, .pricing-note, .promise-card p, .cta-note, .portfolio-tags, .trades-label, .solution-caption, .pay-banner-sub, .plan-note { font-weight: 600; }
     #trade-lb { --gold: #F08A3C; }
     .pay-banner { background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3)); }
     .pay-banner-kicker { color: #0D5AA7; }
@@ -975,7 +966,7 @@
     <div class="how-step">
       <div class="how-num">03</div>
       <h3>You Approve It</h3>
-      <p>We send you a preview link within 72 hours. Review it and request any changes — unlimited revisions, no extra charge.</p>
+      <p>We send you a preview link within 72 hours. Review it and request changes — up to 10 revisions, no extra charge.</p>
     </div>
     <div class="how-step">
       <div class="how-num">04</div>
@@ -994,6 +985,7 @@
       <div class="price-label">Starter Website</div>
       <div class="price-num"><sup>$</sup>550</div>
       <div class="price-period">One-time · Domain &amp; hosting included (year 1) · No hidden costs</div>
+      <div class="price-expect"><strong>Your online presentation</strong>Shows new customers who you are and what you do. More calls usually follow after about 12&ndash;16 weeks.</div>
       <ul class="price-list">
         <li>Professional 1-page website</li>
         <li>Mobile &amp; tablet optimized</li>
@@ -1004,7 +996,7 @@
         <li>Hosting included (1st year)</li>
         <li>After year 1: ~$100/yr for domain &amp; hosting</li>
         <li>Preview in 72 hours, live in 5 business days</li>
-        <li>Unlimited revisions</li>
+        <li>Up to 10 revisions</li>
       </ul>
       <a href="#cta-bottom" class="price-btn ghost">Get Started</a>
     </div>
@@ -1013,6 +1005,7 @@
       <div class="price-label">Pro + Local SEO</div>
       <div class="price-num"><sup>$</sup>750</div>
       <div class="price-period">One-time · Domain &amp; hosting included (year 1) · No hidden costs</div>
+      <div class="price-expect"><strong>Built to bring in customers</strong>Local SEO helps you get found. New customers usually start coming in little by little after about 10&ndash;15 weeks.</div>
       <ul class="price-list">
         <li>Everything in Starter</li>
         <li>Up to 3 pages</li>
@@ -1029,21 +1022,10 @@
   <div class="pay-steps">
     <div class="pay-steps-title">How you pay &middot; two simple steps</div>
     <ol>
-      <li><strong>$0 up front</strong>We build your preview first. Ask for as many changes as you like.</li>
+      <li><strong>$0 up front</strong>We build your preview first. You can ask for changes up to 10 times.</li>
       <li><strong>$200 when you approve</strong>Approve your preview and pay $200 &mdash; this also covers your own domain name.</li>
       <li><strong>The rest when you go live</strong>Within 48 hours your site is live on your domain. Then pay the rest: $350 (Starter) or $550 (Pro).</li>
     </ol>
-  </div>
-  <div class="addon" id="google-business-profile">
-    <div class="addon-info">
-      <div class="price-label">Optional Add-On &middot; With Either Plan</div>
-      <h3 class="addon-title">Google Business Profile</h3>
-      <p class="addon-text">Want us to handle your Google Business Profile too? We set it up for you so your business can appear in Google Maps results &mdash; and, if you like, we keep managing it month to month.</p>
-    </div>
-    <div class="addon-prices">
-      <div class="addon-price"><span class="addon-num"><sup>$</sup>350</span><span class="addon-desc">One-time setup</span></div>
-      <div class="addon-price"><span class="addon-num"><sup>$</sup>200<small>/mo</small></span><span class="addon-desc">Optional monthly management</span></div>
-    </div>
   </div>
   <p class="pricing-note">Not sure which plan is right for you? <a href="mailto:info@1pageonly.com?subject=Website%20for%20my%20business">Email us</a> — we'll give you a straight answer.<br>We work with businesses <strong>across all 50 states.</strong></p>
   <div class="pay-banner" id="pay-online">
@@ -1064,7 +1046,7 @@
     <div class="promise-card">
       <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
       <h3>You Approve Before It Goes Live</h3>
-      <p>You get a preview link within 72 hours. Ask for as many changes as you want &mdash; nothing goes live until you say it's right.</p>
+      <p>You get a preview link within 72 hours. You can ask for changes up to 10 times &mdash; nothing goes live until you say it's right.</p>
     </div>
     <div class="promise-card">
       <span class="promise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3.2c0 4.8 10 2.6 10 7.6 0 2.1-2.2 3.2-5 3.2s-5-1.1-5-3"/></svg></span>
@@ -1096,7 +1078,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)">When and how do I pay?<span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>You pay in two steps, and nothing up front. First we build your preview, and you can ask for as many changes as you like. When you're happy with it and approve it, you pay $200 &mdash; this also covers registering your own domain name. Within 48 hours we launch the same site on your domain, and then you pay the rest: $350 for the Starter website or $550 for Pro + Local SEO. You can pay online with <a href="/pay">PayPal</a> or by card through an invoice.</p></div>
+      <div class="faq-a"><p>You pay in two steps, and nothing up front. First we build your preview, and you can ask for changes up to 10 times. When you're happy with it and approve it, you pay $200 &mdash; this also covers registering your own domain name. Within 48 hours we launch the same site on your domain, and then you pay the rest: $350 for the Starter website or $550 for Pro + Local SEO. You can pay online with <a href="/pay">PayPal</a> or by card through an invoice.</p></div>
     </div>
     <div class="faq-item">
       <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)">Are there any monthly fees after I pay the one-time fee?<span class="faq-icon">+</span></div>
@@ -1104,7 +1086,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)">How quickly will I start getting calls from my website?<span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>It varies, but most clients start seeing organic traffic within 6–10 weeks. If you pair your site with a Google Business Profile (we can set one up for you as a $350 add-on), results often come even faster. Some clients receive their first call within the first five weeks.</p></div>
+      <div class="faq-a"><p>Think of your website first as your presentation: when new customers hear your name or come across your business, it shows them who you are, what you do and how to reach you &mdash; and that alone helps you win jobs. More calls from Google come with time. The Starter website ($550) works mainly as that presentation, and more calls usually follow after about 12&ndash;16 weeks. The Pro + Local SEO website ($750) is built to be found, and it can start bringing in new customers little by little after about 10&ndash;15 weeks. Nobody can promise exact numbers or dates, but your site keeps working for you every day.</p></div>
     </div>
     <div class="faq-item">
       <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)">What information do you need from me to get started?<span class="faq-icon">+</span></div>
@@ -1112,7 +1094,7 @@
     </div>
     <div class="faq-item">
       <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)">What if I'm not happy with the website?<span class="faq-icon">+</span></div>
-      <div class="faq-a"><p>We offer unlimited revisions until you're 100% satisfied. We send you a preview before going live, and you can request as many changes as you need. We don't consider the job done until you love it. <strong>Please note: once you give final approval and the site goes live, no further changes are included.</strong> If you'd like changes after the site is live &mdash; new photos, updated text, a new phone number and similar &mdash; each change is $100.</p></div>
+      <div class="faq-a"><p>We send you a preview before going live, and you can request changes up to 10 times at no extra charge. We don't consider the job done until you're happy with it. <strong>Please note: once you give final approval and the site goes live, no further changes are included.</strong> If you'd like changes after the site is live &mdash; new photos, updated text, a new phone number and similar &mdash; each change is $100.</p></div>
     </div>
     <div class="faq-item">
       <div class="faq-q" role="button" tabindex="0" aria-expanded="false" onclick="toggleFaq(this)">Do you work with all types of tradesmen?<span class="faq-icon">+</span></div>
