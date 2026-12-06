@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>try{if(Date.now()<Date.UTC(2027,0,1,8))document.documentElement.classList.add("promo")}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Electrician Websites — $550, No Monthly Fees | One Page Only</title>
   <meta name="description" content="Electrician websites that show your license, your services and your number in seconds. One-tap calling, built for Google. One-time $550, preview in 72 hours." />
@@ -38,7 +39,7 @@
     "audience": { "@type": "BusinessAudience", "audienceType": "Electrical contracting businesses" },
     "offers": [
       { "@type": "Offer", "name": "Starter Website", "price": "550", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Pro + Local SEO", "price": "750", "priceCurrency": "USD" }
+      { "@type": "Offer", "name": "Pro + Local SEO", "price": "800", "priceCurrency": "USD" }
     ]
   }
   </script>
@@ -572,6 +573,26 @@
     @media (max-width: 600px) { .trade-hero-photo.portrait { max-width: 250px; margin: 0 auto; } }
     .price-expect { margin: -1.5rem 0 2rem; padding: 0.9rem 1rem; border-left: 3px solid var(--gold); background: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.55; color: var(--white); font-weight: 600; }
     .price-expect strong { display: block; font-weight: 800; margin-bottom: 0.15rem; }
+    /* Holiday offer (shown until Dec 31 by the script in <head>) */
+    .promo-only { display: none !important; }
+    html.promo .reg-only { display: none !important; }
+    html.promo span.promo-only { display: inline !important; }
+    html.promo div.promo-only, html.promo p.promo-only { display: block !important; }
+    html.promo a.promo-pill { display: inline-flex !important; }
+    .promo-ic { width: 20px; height: 20px; flex: none; }
+    .promo-pill { align-self: flex-start; max-width: 100%; align-items: center; gap: 0.55rem; margin-bottom: 1.4rem; padding: 0.55rem 0.95rem; background: #fff; border: 2px solid var(--btn); color: var(--gold); font-size: 0.85rem; font-weight: 700; line-height: 1.35; text-decoration: none; box-shadow: 0 4px 14px rgba(15,35,64,0.08); }
+    .promo-pill strong { color: var(--white); font-weight: 800; }
+    .promo-pill:hover { background: #FFF4EC; }
+    .promo-banner { margin: 1.75rem auto 2.5rem; max-width: 900px; text-align: left; background: linear-gradient(100deg, #B84508, #D9590B); color: #fff; padding: 1.2rem 1.5rem; box-shadow: 0 8px 24px rgba(191,74,8,0.22); }
+    .promo-banner-in { display: flex; align-items: center; gap: 1rem; }
+    .promo-banner .promo-ic { width: 34px; height: 34px; }
+    .promo-banner-title { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.2px; }
+    .promo-banner-text { font-size: 0.92rem; font-weight: 600; margin-top: 0.15rem; opacity: 0.97; }
+    .price-old { font-family: 'Bebas Neue', sans-serif; font-size: 0.6em; font-weight: 400; color: var(--white); opacity: 0.8; text-decoration: line-through; text-decoration-color: #D9590B; text-decoration-thickness: 4px; margin-left: 0.7rem; vertical-align: 0.4em; letter-spacing: 0; }
+    .price-old sup { font-size: 0.6em !important; color: inherit !important; margin: 0 !important; top: 0 !important; vertical-align: 0.35em !important; }
+    .price-was { margin: -0.2rem 0 0.9rem; font-size: 0.95rem; letter-spacing: 0.3px; font-weight: 700; color: var(--gold); }
+    .price-was s { color: var(--white); opacity: 0.75; font-weight: 600; margin: 0 0.15rem; }
+    @media (max-width: 600px) { .promo-banner { padding: 1rem 1.1rem; } .promo-banner .promo-ic { width: 28px; height: 28px; } .promo-banner-title { font-size: 1.02rem; } .promo-pill { font-size: 0.8rem; } }
     .pay-steps { margin-top: 2rem; border: 1px solid var(--border); background: rgba(255,255,255,0.55); padding: 1.75rem 2rem; }
     .pay-steps-title { font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 1.1rem; }
     .pay-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: ps; }
@@ -605,6 +626,7 @@
   <p class="hero-eyebrow">Websites for Electricians</p>
   <div class="hero-split">
     <div class="hero-left">
+      <a href="#pricing" class="promo-pill promo-only"><svg class="promo-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><span>Holiday offer: <strong>$50 off</strong> both websites &mdash; order by Dec&nbsp;31</span></a>
       <h1 class="hero-h1">
         Electrician<br>
         Websites That<br>
@@ -613,7 +635,7 @@
       </h1>
       <p class="hero-lead">Homeowners don't take chances with electricity. When the power cuts out or a breaker keeps tripping, they look for a <strong>licensed electrician they can trust</strong> &mdash; and they want to reach one fast. We build simple websites for electrical contractors that show your license, your services and your phone number in seconds.</p>
       <div class="hero-actions">
-        <a href="#cta-bottom" class="btn-gold">Get Your Electrician Website — $550</a>
+        <a href="#cta-bottom" class="btn-gold">Get Your Electrician Website — <span class="reg-only">$550</span><span class="promo-only">$500</span></a>
         <a href="#example" class="btn-outline">See Example Sites ↓</a>
       </div>
       <p class="hero-note">One-time payment · No monthly fees · <span>Electricians across the US</span></p>
@@ -798,10 +820,17 @@
 <section id="pricing">
   <div class="sec-eyebrow">Simple Pricing</div>
   <h2 class="sec-h2">One-Time Payment.<br><span class="gold">No Monthly Fees.</span></h2>
+  <div class="promo-banner promo-only" role="note">
+    <div class="promo-banner-in"><svg class="promo-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+      <div><div class="promo-banner-title">Holiday offer: $50 off both websites</div>
+      <div class="promo-banner-text">Order by December 31 &mdash; Starter $500, Pro + Local SEO $750. The $50 comes off your final payment.</div></div>
+    </div>
+  </div>
   <div class="pricing-cards">
     <div class="pricing-card">
       <div class="price-label">Starter Website</div>
-      <div class="price-num"><sup>$</sup>550</div>
+      <div class="price-num"><sup>$</sup><span class="reg-only">550</span><span class="promo-only">500</span><span class="price-old promo-only" aria-label="Regular price $550">$550</span></div>
+      <div class="price-was promo-only">Holiday price &middot; until Dec 31</div>
       <div class="price-period">One-time · Domain &amp; hosting included (year 1) · No hidden costs</div>
       <div class="price-expect"><strong>Your online presentation</strong>Shows new customers who you are and what you do. More calls usually follow after about 12&ndash;16 weeks.</div>
       <ul class="price-list">
@@ -821,7 +850,8 @@
     <div class="pricing-card featured">
       <div class="featured-badge">Most Popular</div>
       <div class="price-label">Pro + Local SEO</div>
-      <div class="price-num"><sup>$</sup>750</div>
+      <div class="price-num"><sup>$</sup><span class="reg-only">800</span><span class="promo-only">750</span><span class="price-old promo-only" aria-label="Regular price $800">$800</span></div>
+      <div class="price-was promo-only">Holiday price &middot; until Dec 31</div>
       <div class="price-period">One-time · Domain &amp; hosting included (year 1) · No hidden costs</div>
       <div class="price-expect"><strong>Built to bring in customers</strong>Local SEO helps you get found. New customers usually start coming in little by little after about 10&ndash;15 weeks.</div>
       <ul class="price-list">
@@ -842,7 +872,7 @@
     <ol>
       <li><strong>$0 up front</strong>We build your preview first. You can ask for changes up to 10 times.</li>
       <li><strong>$200 when you approve</strong>Approve your preview and pay $200 &mdash; this also covers your own domain name.</li>
-      <li><strong>The rest when you go live</strong>Within 48 hours your site is live on your domain. Then pay the rest: $350 (Starter) or $550 (Pro).</li>
+      <li><strong>The rest when you go live</strong>Within 48 hours your site is live on your domain. Then pay the rest: <span class="reg-only">$350 (Starter) or $600 (Pro).</span><span class="promo-only">$300 (Starter) or $550 (Pro) with the holiday offer.</span></li>
     </ol>
   </div>
   <p class="pricing-note">Not sure which plan is right for you? <a href="mailto:info@1pageonly.com?subject=Website%20for%20my%20business">Email us</a> — we'll give you a straight answer.<br>We work with businesses <strong>across all 50 states.</strong></p>
