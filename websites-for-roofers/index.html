@@ -232,15 +232,6 @@
     .trade-cam { width: 15px; height: 15px; color: var(--gold); opacity: 0.85; flex-shrink: 0; }
     @media (max-width: 600px) { .trade-btn { padding: 0.65rem 0.8rem 0.65rem 0.95rem; } }
 
-    /* TRADE PHOTO LIGHTBOX */
-    #trade-lb { position: fixed; inset: 0; z-index: 300; background: rgba(5,8,12,0.94); display: none; align-items: center; justify-content: center; padding: 64px 4% 40px; cursor: zoom-out; }
-    #trade-lb.open { display: flex; }
-    #trade-lb figure { position: relative; max-width: min(960px, 100%); cursor: default; animation: lbIn 0.2s ease; display: flex; flex-direction: column; align-items: center; }
-    @keyframes lbIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
-    #trade-lb img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 150px); background: var(--dark2); border: 1px solid rgba(232,160,32,0.3); }
-    #trade-lb figcaption { margin-top: 0.9rem; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; color: var(--gold); }
-    #trade-lb .lb-close { position: fixed; top: 12px; right: 14px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
-    #trade-lb .lb-close:hover { border-color: var(--gold); color: var(--gold); }
 
     /* SECTIONS */
     section { padding: 110px 6%; }
@@ -569,7 +560,6 @@
     .photo-zoom:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
     .zoom-hint { position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 6px; background: rgba(15,35,64,0.82); color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 7px 10px; pointer-events: none; }
     .zoom-hint svg { width: 14px; height: 14px; }
-    #trade-lb { --gold: #F08A3C; }
     @media (max-width: 600px) { .trade-hero-photo.portrait { max-width: 250px; margin: 0 auto; } }
     .price-expect { margin: -1.5rem 0 2rem; padding: 0.9rem 1rem; border-left: 3px solid var(--gold); background: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.55; color: var(--white); font-weight: 600; }
     .price-expect strong { display: block; font-weight: 800; margin-bottom: 0.15rem; }
@@ -642,7 +632,7 @@
     </div>
     <div class="hero-right">
       <figure class="trade-hero-photo">
-        <button type="button" class="photo-zoom" data-label="Roofers" aria-label="Enlarge photo: Roofer working on a shingle roof"><img src="/images/trades/roofer.webp" alt="Roofer working on a shingle roof" width="1000" height="667" loading="lazy" /><span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge photo</span></button>
+        <button type="button" class="photo-zoom" data-trade="roofer" data-label="Roofers" aria-label="Enlarge photo: Roofer working on a shingle roof"><img src="/images/trades/roofer.webp" alt="Roofer working on a shingle roof" width="1000" height="667" loading="lazy" /><span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Enlarge photo</span></button>
         <figcaption>Roofers &middot; <b>we build websites for you</b></figcaption>
       </figure>
     </div>
@@ -735,7 +725,7 @@
   <div class="example-wrap">
   <div class="single-example">
     <div class="portfolio-card">
-      <a href="/roofer/" target="_blank" rel="noopener" class="portfolio-preview" style="height:auto;aspect-ratio:800/521;">
+      <a href="/roofer/" target="_blank" rel="noopener" class="portfolio-preview" data-zoom-src="/images/demos/roofer.webp" data-zoom-label="Gablestone Roofing — example site" style="height:auto;aspect-ratio:800/521;">
         <img src="/images/demos/roofer.webp" alt="Preview of the Gablestone Roofing example website" width="800" height="521" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top;" />
         <div class="preview-overlay"><span>View Full Site</span></div>
       </a>
@@ -949,39 +939,6 @@
     });
   });
 </script>
-<div id="trade-lb" role="dialog" aria-modal="true" aria-label="Photo">
-  <button type="button" class="lb-close" aria-label="Close photo">&times;</button>
-  <figure>
-    <img id="trade-lb-img" src="" alt="" />
-    <figcaption id="trade-lb-cap"></figcaption>
-  </figure>
-</div>
-<script>
-  (function() {
-    var lb = document.getElementById('trade-lb'), img = document.getElementById('trade-lb-img'), cap = document.getElementById('trade-lb-cap'), lastBtn = null;
-    function show(btn) {
-      var src = btn.querySelector('img');
-      img.src = src.currentSrc || src.src; img.alt = src.alt;
-      cap.textContent = btn.dataset.label || '';
-      lb.classList.add('open'); document.body.style.overflow = 'hidden';
-      lb.querySelector('.lb-close').focus();
-    }
-    function hide() {
-      lb.classList.remove('open'); document.body.style.overflow = '';
-      if (lastBtn) lastBtn.focus();
-    }
-    function close() {
-      if (history.state && history.state.photo) history.back(); else hide();
-    }
-    document.querySelectorAll('.photo-zoom').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        lastBtn = btn; history.pushState({ photo: 1 }, ''); show(btn);
-      });
-    });
-    lb.addEventListener('click', function(e) { if (e.target === lb || e.target.closest('.lb-close')) close(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
-    window.addEventListener('popstate', function() { if (lb.classList.contains('open')) hide(); });
-  })();
-</script>
+<script src="/js/viewer.js" defer></script>
 </body>
 </html>

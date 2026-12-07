@@ -354,15 +354,6 @@
     .trade-cam { width: 15px; height: 15px; color: var(--gold); opacity: 0.85; flex-shrink: 0; }
     @media (max-width: 600px) { .trade-btn { padding: 0.65rem 0.8rem 0.65rem 0.95rem; } }
 
-    /* TRADE PHOTO LIGHTBOX */
-    #trade-lb { position: fixed; inset: 0; z-index: 300; background: rgba(5,8,12,0.94); display: none; align-items: center; justify-content: center; padding: 64px 4% 40px; cursor: zoom-out; }
-    #trade-lb.open { display: flex; }
-    #trade-lb figure { position: relative; max-width: min(960px, 100%); cursor: default; animation: lbIn 0.2s ease; display: flex; flex-direction: column; align-items: center; }
-    @keyframes lbIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
-    #trade-lb img { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(100vh - 150px); background: var(--dark2); border: 1px solid rgba(232,160,32,0.3); }
-    #trade-lb figcaption { margin-top: 0.9rem; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; color: var(--gold); }
-    #trade-lb .lb-close { position: fixed; top: 12px; right: 14px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
-    #trade-lb .lb-close:hover { border-color: var(--gold); color: var(--gold); }
 
     /* SECTIONS */
     section { padding: 110px 6%; }
@@ -679,7 +670,6 @@
     @media (max-width: 760px) { .pay-steps { padding: 1.5rem 1.25rem; } .pay-steps ol { grid-template-columns: 1fr; gap: 1.1rem; } }
     .inv-btn.wa { color: #0F6B35; border-color: #0F6B35; }
     .hero-lead, .hero-note, .price-period, .pricing-note, .promise-card p, .cta-note, .portfolio-tags, .trades-label, .solution-caption, .pay-banner-sub, .plan-note { font-weight: 600; }
-    #trade-lb { --gold: #F08A3C; }
     .pay-banner { background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3)); }
     .pay-banner-kicker { color: #0D5AA7; }
   </style>
@@ -755,7 +745,7 @@
 
     <!-- Plumber -->
     <div class="portfolio-card">
-      <a href="/plumber/" target="_blank" rel="noopener" class="portfolio-preview">
+      <a href="/plumber/" target="_blank" rel="noopener" class="portfolio-preview" data-zoom-src="/images/demos/plumber.webp" data-zoom-label="BoltWorks Plumbing — example site">
         <div class="prev-plumber">
           <div class="pnav"><div class="plogo">Bolt<span>Works</span></div><div class="pbtn">☎ Call Now</div></div>
           <div class="phero">
@@ -783,7 +773,7 @@
 
     <!-- Electrician -->
     <div class="portfolio-card">
-      <a href="/electrician/" target="_blank" rel="noopener" class="portfolio-preview">
+      <a href="/electrician/" target="_blank" rel="noopener" class="portfolio-preview" data-zoom-src="/images/demos/electrician.webp" data-zoom-label="Apex Electric — example site">
         <div style="width:100%;height:100%;background:#050a14;display:flex;flex-direction:column;position:relative;overflow:hidden;">
           <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;"></div>
           <div style="position:relative;background:rgba(5,10,20,0.98);padding:0.55rem 1rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,212,255,0.2);">
@@ -823,7 +813,7 @@
 
     <!-- Painter -->
     <div class="portfolio-card">
-      <a href="/painter/" target="_blank" rel="noopener" class="portfolio-preview">
+      <a href="/painter/" target="_blank" rel="noopener" class="portfolio-preview" data-zoom-src="/images/demos/painter.webp" data-zoom-label="BrushKing Painting — example site">
         <div style="width:100%;height:100%;background:#faf7f2;display:flex;flex-direction:column;">
           <div style="background:#faf7f2;padding:0.6rem 1.2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c8bfb5;">
             <div style="font-size:0.85rem;font-weight:600;letter-spacing:3px;color:#1c1410;text-transform:uppercase;font-style:italic;font-family:Georgia,serif;">Brush<em style="color:#c4622d;">King</em></div>
@@ -1157,14 +1147,6 @@
   </div>
 </footer>
 
-<!-- TRADE PHOTO LIGHTBOX -->
-<div id="trade-lb" role="dialog" aria-modal="true" aria-label="Trade photo">
-  <button type="button" class="lb-close" aria-label="Close photo">&times;</button>
-  <figure>
-    <img id="trade-lb-img" src="" alt="" />
-    <figcaption id="trade-lb-cap"></figcaption>
-  </figure>
-</div>
 
 <!-- MOBILE CALL BAR -->
 <div class="call-bar">
@@ -1179,33 +1161,6 @@
     document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
     if (!isOpen) { item.classList.add('open'); el.setAttribute('aria-expanded','true'); }
   }
-  // Trade photos: tap a trade name to open its photo; close with X, tap outside, Escape or phone Back button.
-  (function() {
-    var lb = document.getElementById('trade-lb'), img = document.getElementById('trade-lb-img'), cap = document.getElementById('trade-lb-cap'), lastBtn = null;
-    function show(btn) {
-      img.src = '/images/trades/' + btn.dataset.trade + '.webp';
-      img.alt = btn.dataset.label + ' at work';
-      cap.textContent = btn.dataset.label;
-      lb.classList.add('open'); document.body.style.overflow = 'hidden';
-      lb.querySelector('.lb-close').focus();
-    }
-    function hide() {
-      lb.classList.remove('open'); document.body.style.overflow = '';
-      if (lastBtn) lastBtn.focus();
-    }
-    function close() {
-      if (history.state && history.state.tradePhoto) history.back(); else hide();
-    }
-    document.querySelectorAll('.trade-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        lastBtn = btn; history.pushState({ tradePhoto: btn.dataset.trade }, ''); show(btn);
-      });
-      btn.addEventListener('mouseenter', function() { new Image().src = '/images/trades/' + btn.dataset.trade + '.webp'; }, { once: true });
-    });
-    lb.addEventListener('click', function(e) { if (e.target === lb || e.target.closest('.lb-close')) close(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
-    window.addEventListener('popstate', function() { if (lb.classList.contains('open')) hide(); });
-  })();
   document.querySelectorAll('.faq-q').forEach(function(q) {
     q.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFaq(q); }
@@ -1213,5 +1168,6 @@
   });
 
 </script>
+<script src="/js/viewer.js" defer></script>
 </body>
 </html>
