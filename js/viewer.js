@@ -3,8 +3,8 @@
      that can be swiped with a finger (or arrows / keyboard on a computer).
    - Elements with data-zoom-src, and photos marked data-zoom: double-tap (or double-click)
      opens that one picture full screen.
-   - Inside the viewer, double-tap (or double-click) a photo to zoom in smoothly; drag to look
-     around (finger on a phone, mouse on a computer); double-tap / double-click again to zoom out.
+   - Inside the viewer, double-tap (or double-click) a photo to zoom in smoothly; move around
+     (finger on a phone, just move the mouse on a computer); double-tap / double-click again to zoom out.
      Close with X, tap beside the photo, Escape or the Back button. */
 (function () {
   'use strict';
@@ -21,11 +21,11 @@
   var TXT = MOUSE ? {
     many: 'Double-click a photo to zoom in, double-click again to zoom out · ← → for more photos',
     one: 'Double-click the picture to zoom in, double-click again to zoom out',
-    zoomed: 'Drag to move around · double-click to zoom back out',
+    zoomed: 'Move the mouse to look around · double-click to zoom back out',
     tipPage: 'Double-click to enlarge',
     tipLink: 'Click to open the site \u00b7 double-click to enlarge',
     tipIn: 'Double-click to zoom in',
-    tipOut: 'Drag to move · double-click to zoom out'
+    tipOut: 'Move the mouse to look around · double-click to zoom out'
   } : {
     many: 'Swipe for more photos · double\u2011tap to zoom in, double\u2011tap again to zoom out',
     one: 'Double-tap the picture to zoom in, double\u2011tap again to zoom out',
@@ -44,8 +44,7 @@
     '.pv-slide.z{display:block;overflow:auto;padding:0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
     '.pv-slide.z::-webkit-scrollbar{display:none}',
     '.pv-slide.z .pv-zw{display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;width:max-content;height:max-content}',
-    '.pv-slide.z img{max-width:none;max-height:none;cursor:grab}',
-    '.pv-slide.z.drag img{cursor:grabbing}',
+    '.pv-slide.z img{max-width:none;max-height:none;cursor:zoom-out}',
     '.pv-bar{flex:none;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.7rem 1rem calc(.8rem + env(safe-area-inset-bottom))}',
     '.pv-row{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:1.6rem}',
     '.pv-cap{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.6rem;letter-spacing:2px;color:#F08A3C;line-height:1;text-align:center}',
@@ -110,21 +109,8 @@
     }, { passive: true });
 
     // Taps / clicks inside the viewer: double = zoom; single tap beside the photo = close.
-    var lastT = 0, lastX = 0, lastY = 0, single = 0, downX = 0, downY = 0, drag = null;
-    track.addEventListener('pointerdown', function (e) {
-      downX = e.clientX; downY = e.clientY;
-      var slide = e.target.closest('.pv-slide.z');
-      if (slide && e.pointerType === 'mouse' && e.button === 0) {
-        drag = { s: slide, x: e.clientX, y: e.clientY, l: slide.scrollLeft, t: slide.scrollTop };
-        slide.classList.add('drag'); e.preventDefault();
-      }
-    });
-    window.addEventListener('pointermove', function (e) {
-      if (!drag) return;
-      drag.s.scrollLeft = drag.l - (e.clientX - drag.x);
-      drag.s.scrollTop = drag.t - (e.clientY - drag.y);
-    });
-    window.addEventListener('pointerup', function () { if (drag) { drag.s.classList.remove('drag'); drag = null; } });
+    var lastT = 0, lastX = 0, lastY = 0, single = 0, downX = 0, downY = 0;
+    track.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; });
     track.addEventListener('pointerup', function (e) {
       if (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12) return; // a swipe or a drag
       var now = Date.now(), img = e.target.closest('img');
@@ -140,8 +126,11 @@
     ov.addEventListener('dblclick', function (e) { e.preventDefault(); });
     if (MOUSE) {
       track.addEventListener('pointermove', function (e) {
-        if (drag) { tipHide(); return; }
-        if (e.target.tagName === 'IMG') tipShow(ov.classList.contains('zoomed') ? TXT.tipOut : TXT.tipIn, e); else tipHide();
+        if (e.pointerType !== 'mouse') return;
+        var z = track.querySelector('.pv-slide.z');
+        if (z && !busy) panTo(z, e.clientX, e.clientY);
+        if (busy) return;
+        if (e.target.tagName === 'IMG') tipShow(z ? TXT.tipOut : TXT.tipIn, e); else tipHide();
       });
       track.addEventListener('pointerleave', tipHide);
     }
@@ -192,7 +181,7 @@
     ov.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     go(idx, false);
-    requestAnimationFrame(function () { go(idx, false); ov.classList.add('show'); });
+    requestAnimationFrame(function () { go(idx, false); ov.classList.add('show'); setTimeout(tipRefresh, 250); });
     try { history.pushState({ pvOpen: 1 }, ''); } catch (e) {}
     ov.querySelector('.pv-close').focus({ preventScroll: true });
   }
@@ -204,6 +193,35 @@
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   function close() { if (history.state && history.state.pvOpen) history.back(); else hide(); }
+
+  // ----- Computer: the zoomed photo follows the mouse (no clicking needed) -----
+  var mx = -1, my = -1, pan = null;
+  window.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') { mx = e.clientX; my = e.clientY; } }, { passive: true });
+  function panTarget(slide, x, y) {
+    var r = slide.getBoundingClientRect(), m = Math.min(80, r.width * 0.12), n = Math.min(80, r.height * 0.12);
+    var fx = clamp((x - r.left - m) / Math.max(1, r.width - 2 * m), 0, 1), fy = clamp((y - r.top - n) / Math.max(1, r.height - 2 * n), 0, 1);
+    return [fx * Math.max(0, slide.scrollWidth - slide.clientWidth), fy * Math.max(0, slide.scrollHeight - slide.clientHeight)];
+  }
+  function panTo(slide, x, y) {
+    var t = panTarget(slide, x, y);
+    if (!pan || pan.s !== slide) pan = { s: slide, x: slide.scrollLeft, y: slide.scrollTop, tx: t[0], ty: t[1], on: false };
+    pan.tx = t[0]; pan.ty = t[1];
+    if (pan.on) return;
+    pan.on = true;
+    (function step() {
+      if (!pan || !pan.s.classList.contains('z')) { if (pan) pan.on = false; return; }
+      pan.x += (pan.tx - pan.x) * 0.22; pan.y += (pan.ty - pan.y) * 0.22;
+      if (Math.abs(pan.tx - pan.x) < 0.5 && Math.abs(pan.ty - pan.y) < 0.5) { pan.x = pan.tx; pan.y = pan.ty; pan.on = false; }
+      pan.s.scrollLeft = pan.x; pan.s.scrollTop = pan.y;
+      if (pan.on) requestAnimationFrame(step);
+    })();
+  }
+  function tipRefresh() {
+    if (!MOUSE || mx < 0 || !ov || !ov.classList.contains('open')) return;
+    var el = document.elementFromPoint(mx, my);
+    if (el && el.tagName === 'IMG' && track.contains(el)) tipShow(ov.classList.contains('zoomed') ? TXT.tipOut : TXT.tipIn, { clientX: mx, clientY: my });
+    else tipHide();
+  }
 
   // ----- Zoom with a smooth animation (FLIP: measure, switch layout, animate the difference) -----
   var ZOOM = 2.5;
@@ -233,7 +251,7 @@
     busy = true; tipHide();
     if (slide.classList.contains('z')) {
       unzoom(slide);
-      animateFrom(img, first, function () { busy = false; });
+      animateFrom(img, first, function () { busy = false; tipRefresh(); });
       return;
     }
     if (x === undefined) { x = first.left + first.width / 2; y = first.top + first.height / 2; }
@@ -243,15 +261,21 @@
     slide.classList.add('z'); ov.classList.add('zoomed');
     var W = Math.round(first.width * z), H = Math.round(first.height * z);
     img.style.width = W + 'px'; img.style.height = H + 'px';
-    // keep the tapped point where the finger is, as far as the edges allow
-    slide.scrollLeft = clamp(px * W - (x - sr.left), 0, Math.max(0, W - slide.clientWidth));
-    slide.scrollTop = clamp(py * H - (y - sr.top), 0, Math.max(0, H - slide.clientHeight));
+    if (MOUSE) {
+      // on a computer the photo follows the mouse, so start exactly where the mouse is pointing
+      var t0 = panTarget(slide, x, y); slide.scrollLeft = t0[0]; slide.scrollTop = t0[1];
+      pan = { s: slide, x: slide.scrollLeft, y: slide.scrollTop, tx: t0[0], ty: t0[1], on: false };
+    } else {
+      // keep the tapped point under the finger, as far as the edges allow
+      slide.scrollLeft = clamp(px * W - (x - sr.left), 0, Math.max(0, W - slide.clientWidth));
+      slide.scrollTop = clamp(py * H - (y - sr.top), 0, Math.max(0, H - slide.clientHeight));
+    }
     setHelp();
-    animateFrom(img, first, function () { busy = false; });
+    animateFrom(img, first, function () { busy = false; tipRefresh(); });
   }
   function unzoom(slide) {
     var img = slide.querySelector('img');
-    slide.classList.remove('z', 'drag'); slide.scrollLeft = 0; slide.scrollTop = 0;
+    slide.classList.remove('z'); slide.scrollLeft = 0; slide.scrollTop = 0;
     if (img) { img.style.width = ''; img.style.height = ''; }
     if (!track.querySelector('.pv-slide.z')) ov.classList.remove('zoomed');
     if (help) setHelp();
