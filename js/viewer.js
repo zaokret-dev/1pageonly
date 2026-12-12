@@ -39,6 +39,7 @@
     '.pv.zoomed .pv-track{overflow:hidden;touch-action:none}',
     '.pv-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px 12px 8px;box-sizing:border-box;overflow:hidden}',
     '.pv-slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;-webkit-user-drag:none;touch-action:manipulation;cursor:zoom-in;background:#0b1424;transform-origin:0 0;backface-visibility:hidden}',
+    '.pv-zw{display:flex;align-items:center;justify-content:center;width:100%;height:100%}',
     '.pv-slide.z{display:block;overflow:auto;padding:0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
     '.pv-slide.z::-webkit-scrollbar{display:none}',
     '.pv-slide.z .pv-zw{display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;width:max-content;height:max-content}',
