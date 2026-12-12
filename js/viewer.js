@@ -3,8 +3,9 @@
      that can be swiped with a finger (or arrows / keyboard on a computer).
    - Elements with data-zoom-src, and photos marked data-zoom: double-tap (or double-click)
      opens that one picture full screen.
-   - Inside the viewer, double-tap (or double-click) a photo to zoom in, drag to look around,
-     double-tap again to zoom out. Close with X, tap beside the photo, Escape or the Back button. */
+   - Inside the viewer, double-tap (or double-click) a photo to zoom in smoothly; drag to look
+     around (finger on a phone, mouse on a computer); double-tap / double-click again to zoom out.
+     Close with X, tap beside the photo, Escape or the Back button. */
 (function () {
   'use strict';
 
@@ -14,45 +15,91 @@
     ['remodeler', 'Remodelers'], ['handyman', 'Handymen']
   ].map(function (t) { return { key: t[0], src: '/images/trades/' + t[0] + '.webp', label: t[1], alt: t[1] + ' at work' }; });
 
+  var MOUSE = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var EASE = 'cubic-bezier(.22,.8,.24,1)', DUR = 340;
+
+  var TXT = MOUSE ? {
+    many: 'Double-click a photo to zoom in, double-click again to zoom out · ← → for more photos',
+    one: 'Double-click the picture to zoom in, double-click again to zoom out',
+    zoomed: 'Drag to move around · double-click to zoom back out',
+    tipPage: 'Double-click to enlarge',
+    tipLink: 'Click to open the site \u00b7 double-click to enlarge',
+    tipIn: 'Double-click to zoom in',
+    tipOut: 'Drag to move · double-click to zoom out'
+  } : {
+    many: 'Swipe for more photos · double\u2011tap to zoom in, double\u2011tap again to zoom out',
+    one: 'Double-tap the picture to zoom in, double\u2011tap again to zoom out',
+    zoomed: 'Move around with your finger · double\u2011tap to zoom back out'
+  };
+
   var CSS = [
-    '.pv{position:fixed;inset:0;z-index:2147483000;background:#0a1322;display:none;flex-direction:column;color:#fff;font-family:Manrope,Arial,sans-serif;-webkit-tap-highlight-color:transparent}',
+    '.pv{position:fixed;inset:0;z-index:2147483000;background:#0a1322;display:none;flex-direction:column;color:#fff;font-family:Manrope,Arial,sans-serif;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .22s ease}',
     '.pv.open{display:flex}',
-    '.pv-track{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}',
+    '.pv.show{opacity:1}',
+    '.pv-track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}',
     '.pv-track::-webkit-scrollbar{display:none}',
     '.pv.zoomed .pv-track{overflow:hidden;touch-action:none}',
-    '.pv-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px 12px 12px;box-sizing:border-box;overflow:hidden}',
-    '.pv-slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:manipulation;cursor:zoom-in;background:#0b1424}',
-    '.pv-slide.z{display:block;overflow:auto;padding:0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}',
+    '.pv-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:64px 12px 8px;box-sizing:border-box;overflow:hidden}',
+    '.pv-slide img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;touch-action:manipulation;cursor:zoom-in;background:#0b1424;transform-origin:0 0;backface-visibility:hidden}',
+    '.pv-slide.z{display:block;overflow:auto;padding:0;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}',
+    '.pv-slide.z::-webkit-scrollbar{display:none}',
     '.pv-slide.z .pv-zw{display:flex;align-items:center;justify-content:center;min-width:100%;min-height:100%;width:max-content;height:max-content}',
-    '.pv-slide.z img{max-width:none;max-height:none;cursor:zoom-out}',
-    '.pv-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:.8rem;padding:.8rem 1rem calc(.9rem + env(safe-area-inset-bottom));min-height:3.2rem}',
-    '.pv-cap{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.6rem;letter-spacing:2px;color:#F08A3C;line-height:1}',
+    '.pv-slide.z img{max-width:none;max-height:none;cursor:grab}',
+    '.pv-slide.z.drag img{cursor:grabbing}',
+    '.pv-bar{flex:none;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.7rem 1rem calc(.8rem + env(safe-area-inset-bottom))}',
+    '.pv-row{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:1.6rem}',
+    '.pv-cap{font-family:"Bebas Neue",Impact,sans-serif;font-size:1.6rem;letter-spacing:2px;color:#F08A3C;line-height:1;text-align:center}',
     '.pv-count{font-size:.85rem;font-weight:700;color:#cfd8e6}',
-    '.pv-hint{position:absolute;left:50%;bottom:calc(4.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(15,35,64,.85);color:#fff;font-size:.78rem;font-weight:700;padding:.45rem .8rem;white-space:nowrap;pointer-events:none;transition:opacity .4s}',
-    '.pv-close{position:absolute;top:12px;right:12px;z-index:3;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);background:rgba(15,35,64,.7);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}',
-    '.pv-nav{position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border:1px solid rgba(255,255,255,.35);background:rgba(15,35,64,.7);color:#fff;font-size:28px;cursor:pointer;display:none;align-items:center;justify-content:center}',
+    '.pv-help{font-size:.82rem;font-weight:600;color:#dbe4f0;text-align:center;line-height:1.45;max-width:36rem}',
+    '.pv-close{position:absolute;top:12px;right:12px;z-index:3;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);background:rgba(15,35,64,.75);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}',
+    '.pv-nav{position:absolute;top:50%;z-index:3;width:52px;height:52px;margin-top:-26px;border:1px solid rgba(255,255,255,.35);background:rgba(15,35,64,.75);color:#fff;font-size:28px;cursor:pointer;display:none;align-items:center;justify-content:center}',
     '.pv-prev{left:14px}.pv-next{right:14px}',
-    '@media (hover:hover) and (pointer:fine){.pv.multi .pv-nav{display:flex}}',
+    '@media (hover:hover) and (pointer:fine){.pv.multi .pv-nav{display:flex}.pv.zoomed .pv-nav{display:none}}',
     '.pv-close:hover,.pv-nav:hover{border-color:#F08A3C;color:#F08A3C}',
     '.pv-close:focus-visible,.pv-nav:focus-visible{outline:3px solid #F08A3C;outline-offset:2px}',
-    '[data-zoom-src],img[data-zoom]{touch-action:manipulation}'
+    '.pv-tip{position:fixed;z-index:2147483001;pointer-events:none;background:#0F2340;color:#fff;font:700 13px/1.3 Manrope,Arial,sans-serif;padding:7px 10px;border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.25);white-space:nowrap;opacity:0;transition:opacity .15s}',
+    '.pv-tip.on{opacity:1}',
+    '[data-zoom-src],img[data-zoom]{touch-action:manipulation}',
+    'img[data-zoom]{cursor:zoom-in}',
+    '@media (prefers-reduced-motion:reduce){.pv{transition:none}}'
   ].join('\n');
 
-  var ov, track, cap, count, hint, prevB, nextB, items = [], idx = 0, lastFocus = null, raf = 0, hintTimer = 0;
+  var ov, track, cap, count, help, prevB, nextB, tip, items = [], idx = 0, lastFocus = null, raf = 0, busy = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function injectCss() {
+    if (document.getElementById('pv-css')) return;
+    var st = document.createElement('style'); st.id = 'pv-css'; st.textContent = CSS; document.head.appendChild(st);
+  }
+
+  // Small label that follows the mouse (computers only)
+  function tipShow(text, e) {
+    if (!MOUSE) return;
+    if (!tip) { tip = document.createElement('div'); tip.className = 'pv-tip'; document.body.appendChild(tip); }
+    tip.textContent = text; tipMove(e); tip.classList.add('on');
+  }
+  function tipMove(e) {
+    if (!tip || !e) return;
+    var x = e.clientX + 16, y = e.clientY + 18, w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > window.innerWidth - 8) x = e.clientX - w - 12;
+    if (y + h > window.innerHeight - 8) y = e.clientY - h - 12;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function tipHide() { if (tip) tip.classList.remove('on'); }
 
   function build() {
     if (ov) return;
-    var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+    injectCss();
     ov = document.createElement('div');
     ov.className = 'pv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Photo viewer');
     ov.innerHTML = '<button type="button" class="pv-close" aria-label="Close">&times;</button>' +
       '<button type="button" class="pv-nav pv-prev" aria-label="Previous photo">&#8249;</button>' +
       '<button type="button" class="pv-nav pv-next" aria-label="Next photo">&#8250;</button>' +
-      '<div class="pv-track"></div><div class="pv-hint"></div>' +
-      '<div class="pv-bar"><span class="pv-cap"></span><span class="pv-count"></span></div>';
+      '<div class="pv-track"></div>' +
+      '<div class="pv-bar"><div class="pv-row"><span class="pv-cap"></span><span class="pv-count"></span></div><div class="pv-help"></div></div>';
     document.body.appendChild(ov);
     track = ov.querySelector('.pv-track'); cap = ov.querySelector('.pv-cap'); count = ov.querySelector('.pv-count');
-    hint = ov.querySelector('.pv-hint'); prevB = ov.querySelector('.pv-prev'); nextB = ov.querySelector('.pv-next');
+    help = ov.querySelector('.pv-help'); prevB = ov.querySelector('.pv-prev'); nextB = ov.querySelector('.pv-next');
 
     ov.querySelector('.pv-close').addEventListener('click', close);
     prevB.addEventListener('click', function () { go(idx - 1, true); });
@@ -62,11 +109,24 @@
       raf = requestAnimationFrame(function () { raf = 0; var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); if (i !== idx) { idx = i; label(); } });
     }, { passive: true });
 
-    // Taps inside the viewer: double-tap a photo zooms; a single tap beside the photo closes.
-    var lastT = 0, lastX = 0, lastY = 0, single = 0, downX = 0, downY = 0;
-    track.addEventListener('pointerdown', function (e) { downX = e.clientX; downY = e.clientY; });
+    // Taps / clicks inside the viewer: double = zoom; single tap beside the photo = close.
+    var lastT = 0, lastX = 0, lastY = 0, single = 0, downX = 0, downY = 0, drag = null;
+    track.addEventListener('pointerdown', function (e) {
+      downX = e.clientX; downY = e.clientY;
+      var slide = e.target.closest('.pv-slide.z');
+      if (slide && e.pointerType === 'mouse' && e.button === 0) {
+        drag = { s: slide, x: e.clientX, y: e.clientY, l: slide.scrollLeft, t: slide.scrollTop };
+        slide.classList.add('drag'); e.preventDefault();
+      }
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      drag.s.scrollLeft = drag.l - (e.clientX - drag.x);
+      drag.s.scrollTop = drag.t - (e.clientY - drag.y);
+    });
+    window.addEventListener('pointerup', function () { if (drag) { drag.s.classList.remove('drag'); drag = null; } });
     track.addEventListener('pointerup', function (e) {
-      if (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12) return; // it was a swipe or a drag
+      if (Math.abs(e.clientX - downX) > 12 || Math.abs(e.clientY - downY) > 12) return; // a swipe or a drag
       var now = Date.now(), img = e.target.closest('img');
       if (now - lastT < 320 && Math.abs(e.clientX - lastX) < 40 && Math.abs(e.clientY - lastY) < 40) {
         clearTimeout(single); lastT = 0;
@@ -75,16 +135,20 @@
         return;
       }
       lastT = now; lastX = e.clientX; lastY = e.clientY;
-      if (!img && !ov.classList.contains('zoomed')) {
-        clearTimeout(single);
-        single = setTimeout(close, 330);
-      }
+      if (!img && !ov.classList.contains('zoomed')) { clearTimeout(single); single = setTimeout(close, 330); }
     });
     ov.addEventListener('dblclick', function (e) { e.preventDefault(); });
+    if (MOUSE) {
+      track.addEventListener('pointermove', function (e) {
+        if (drag) { tipHide(); return; }
+        if (e.target.tagName === 'IMG') tipShow(ov.classList.contains('zoomed') ? TXT.tipOut : TXT.tipIn, e); else tipHide();
+      });
+      track.addEventListener('pointerleave', tipHide);
+    }
 
     document.addEventListener('keydown', function (e) {
       if (!ov.classList.contains('open')) return;
-      if (e.key === 'Escape') { if (ov.classList.contains('zoomed')) unzoomAll(); else close(); }
+      if (e.key === 'Escape') { var z = track.querySelector('.pv-slide.z'); if (z) toggleZoom(z); else close(); }
       else if (e.key === 'ArrowLeft') go(idx - 1, true);
       else if (e.key === 'ArrowRight') go(idx + 1, true);
     });
@@ -98,17 +162,21 @@
     count.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
     prevB.style.visibility = idx > 0 ? 'visible' : 'hidden';
     nextB.style.visibility = idx < items.length - 1 ? 'visible' : 'hidden';
+    setHelp();
+  }
+  function setHelp() {
+    help.textContent = ov.classList.contains('zoomed') ? TXT.zoomed : (items.length > 1 ? TXT.many : TXT.one);
   }
 
   function go(i, smooth) {
-    if (ov.classList.contains('zoomed')) unzoomAll();
+    unzoomAll();
     i = Math.max(0, Math.min(items.length - 1, i));
     track.scrollTo({ left: i * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
     idx = i; label();
   }
 
   function open(list, start, from) {
-    build();
+    build(); tipHide();
     items = list; idx = start || 0; lastFocus = from || document.activeElement;
     track.innerHTML = '';
     list.forEach(function (it, i) {
@@ -124,42 +192,69 @@
     ov.classList.add('open');
     document.documentElement.style.overflow = 'hidden';
     go(idx, false);
-    requestAnimationFrame(function () { go(idx, false); });
+    requestAnimationFrame(function () { go(idx, false); ov.classList.add('show'); });
     try { history.pushState({ pvOpen: 1 }, ''); } catch (e) {}
     ov.querySelector('.pv-close').focus({ preventScroll: true });
-    hint.textContent = list.length > 1 ? 'Swipe to see more · double-tap to zoom' : 'Double-tap to zoom';
-    hint.style.opacity = '1'; clearTimeout(hintTimer);
-    hintTimer = setTimeout(function () { hint.style.opacity = '0'; }, 2600);
   }
 
   function hide() {
-    unzoomAll();
-    ov.classList.remove('open');
+    unzoomAll(); tipHide();
+    ov.classList.remove('open', 'show');
     document.documentElement.style.overflow = '';
     if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
   }
   function close() { if (history.state && history.state.pvOpen) history.back(); else hide(); }
 
+  // ----- Zoom with a smooth animation (FLIP: measure, switch layout, animate the difference) -----
   var ZOOM = 2.5;
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function animateFrom(img, first, done) {
+    var last = img.getBoundingClientRect();
+    if (reduce || !first.width || !last.width) { if (done) done(); return; }
+    var sx = first.width / last.width, sy = first.height / last.height;
+    img.style.transition = 'none';
+    img.style.willChange = 'transform';
+    img.style.transform = 'translate(' + (first.left - last.left) + 'px,' + (first.top - last.top) + 'px) scale(' + sx + ',' + sy + ')';
+    img.getBoundingClientRect(); // apply the starting position
+    requestAnimationFrame(function () {
+      img.style.transition = 'transform ' + DUR + 'ms ' + EASE;
+      img.style.transform = 'none';
+      var fin = function () { img.removeEventListener('transitionend', fin); clearTimeout(t); img.style.transition = ''; img.style.willChange = ''; img.style.transform = ''; if (done) done(); };
+      var t = setTimeout(fin, DUR + 80);
+      img.addEventListener('transitionend', fin);
+    });
+  }
+
   function toggleZoom(slide, x, y) {
-    if (slide.classList.contains('z')) { unzoom(slide); return; }
+    if (busy) return;
     var img = slide.querySelector('img'); if (!img) return;
-    var r = img.getBoundingClientRect();
-    var px = Math.min(Math.max(x - r.left, 0), r.width) / r.width, py = Math.min(Math.max(y - r.top, 0), r.height) / r.height;
-    var z = Math.max(ZOOM, Math.min(4, (img.naturalWidth || r.width * ZOOM) / r.width));
-    z = Math.min(z, 4);
+    var first = img.getBoundingClientRect();
+    busy = true; tipHide();
+    if (slide.classList.contains('z')) {
+      unzoom(slide);
+      animateFrom(img, first, function () { busy = false; });
+      return;
+    }
+    if (x === undefined) { x = first.left + first.width / 2; y = first.top + first.height / 2; }
+    var px = clamp(x - first.left, 0, first.width) / first.width, py = clamp(y - first.top, 0, first.height) / first.height;
+    var z = clamp((img.naturalWidth || first.width * ZOOM) / first.width, ZOOM, 4);
+    var sr = slide.getBoundingClientRect();
     slide.classList.add('z'); ov.classList.add('zoomed');
-    img.style.width = Math.round(r.width * z) + 'px'; img.style.height = Math.round(r.height * z) + 'px';
-    var W = slide.clientWidth, H = slide.clientHeight;
-    slide.scrollLeft = Math.max(0, px * r.width * z - W / 2);
-    slide.scrollTop = Math.max(0, py * r.height * z - H / 2);
-    hint.style.opacity = '0';
+    var W = Math.round(first.width * z), H = Math.round(first.height * z);
+    img.style.width = W + 'px'; img.style.height = H + 'px';
+    // keep the tapped point where the finger is, as far as the edges allow
+    slide.scrollLeft = clamp(px * W - (x - sr.left), 0, Math.max(0, W - slide.clientWidth));
+    slide.scrollTop = clamp(py * H - (y - sr.top), 0, Math.max(0, H - slide.clientHeight));
+    setHelp();
+    animateFrom(img, first, function () { busy = false; });
   }
   function unzoom(slide) {
     var img = slide.querySelector('img');
-    slide.classList.remove('z'); slide.scrollLeft = 0; slide.scrollTop = 0;
+    slide.classList.remove('z', 'drag'); slide.scrollLeft = 0; slide.scrollTop = 0;
     if (img) { img.style.width = ''; img.style.height = ''; }
     if (!track.querySelector('.pv-slide.z')) ov.classList.remove('zoomed');
+    if (help) setHelp();
   }
   function unzoomAll() { if (track) Array.prototype.forEach.call(track.querySelectorAll('.pv-slide.z'), unzoom); }
 
@@ -185,9 +280,18 @@
         }, 360);
       }
     });
+    if (MOUSE) {
+      var isLink = !!el.closest('a[href]');
+      el.addEventListener('pointermove', function (e) {
+        if (!isLink && e.target.closest('a[href], button, input, select, textarea, label')) { tipHide(); return; }
+        tipShow(isLink ? TXT.tipLink : TXT.tipPage, e);
+      });
+      el.addEventListener('pointerleave', tipHide);
+    }
   }
 
   function init() {
+    injectCss();
     // Trade photos: swipe gallery
     Array.prototype.forEach.call(document.querySelectorAll('[data-trade]'), function (btn) {
       btn.addEventListener('click', function (e) {
