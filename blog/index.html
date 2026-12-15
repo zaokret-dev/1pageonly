@@ -5,11 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Blog | One Page Only — Web Design Tips for Tradesmen</title>
-  <meta name="description" content="Practical advice for electricians, plumbers, painters and home service professionals on getting more customers online. Website tips, local SEO, and more." />
+  <script>try{if(Date.now()<Date.UTC(2027,0,1,8))document.documentElement.classList.add("promo")}catch(e){}</script>
+  <meta name="description" content="Practical advice for electricians, plumbers, painters and home service professionals on showing up online and making it easy for customers to call. Website tips, local SEO, and more." />
   <link rel="canonical" href="https://1pageonly.com/blog/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Blog | One Page Only — Web Design Tips for Tradesmen" />
-  <meta property="og:description" content="Practical advice for electricians, plumbers, painters and home service professionals on getting more customers online." />
+  <meta property="og:description" content="Practical advice for electricians, plumbers, painters and home service professionals on showing up online and making it easy for customers to call." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://1pageonly.com/blog/" />
   <meta property="og:image" content="https://1pageonly.com/og-image.jpg" />
@@ -202,6 +203,9 @@
     .how-num { color: var(--gold) !important; }
     .inv-btn.wa { color: #0F6B35; border-color: #0F6B35; }
     .hero-lead, .hero-note, .price-period, .pricing-note, .promise-card p, .cta-note, .portfolio-tags, .trades-label, .solution-caption, .pay-banner-sub, .plan-note { font-weight: 600; }
+    .promo-only { display: none !important; }
+    html.promo .reg-only { display: none !important; }
+    html.promo span.promo-only { display: inline !important; }
   </style>
 </head>
 <body>
@@ -219,8 +223,8 @@
 <section id="blog-hero">
   <div class="hero-glow"></div>
   <div class="blog-eyebrow">Tips & Advice for Tradesmen</div>
-  <h1 class="blog-hero-h1">More Customers<br><span>Start Here.</span></h1>
-  <p class="blog-hero-sub">Practical advice for electricians, plumbers, painters and home service professionals who want to get found online and get their phones ringing.</p>
+  <h1 class="blog-hero-h1">Practical Advice<br><span>for Tradesmen.</span></h1>
+  <p class="blog-hero-sub">Practical advice for electricians, plumbers, painters and home service professionals who want a stronger presence online &mdash; no hype, no jargon.</p>
 </section>
 
 <section id="blog-posts">
@@ -238,7 +242,7 @@
       <div class="post-body">
         <div class="post-meta">April 2026 · 6 min read</div>
         <div class="post-title">Why Every Plumber, Electrician and Painter Needs a Website in 2026</div>
-        <p class="post-excerpt">Most tradesmen still rely on word of mouth. That worked 10 years ago. Today, 70% of customers check a business online before calling — even if they were referred by a friend. Here's what you're losing every week without a website.</p>
+        <p class="post-excerpt">Most tradesmen still rely on word of mouth — and it still works. But today most customers look a business up online before calling, even when a friend referred them. Here's why a simple website matters.</p>
         <span class="post-read">Read Article</span>
       </div>
     </div>
@@ -255,7 +259,7 @@
       <div class="post-body">
         <div class="post-meta">March 2026 · 5 min read</div>
         <div class="post-title">How to Show Up on Google When Someone Searches "Plumber Near Me"</div>
-        <p class="post-excerpt">Local SEO explained simply. No jargon. Just practical steps any tradesman can take to rank higher in their city.</p>
+        <p class="post-excerpt">Local SEO explained simply. No jargon. Just practical steps any tradesman can take to improve their chances in local search.</p>
         <span class="post-read">Read Article</span>
       </div>
     </div>
@@ -288,8 +292,8 @@
       </div>
       <div class="post-body">
         <div class="post-meta">February 2026 · 4 min read</div>
-        <div class="post-title">How Google Reviews Can Double Your Calls — And How to Get More of Them</div>
-        <p class="post-excerpt">Reviews are the #1 trust signal for local businesses. Customers read them before calling. Here's a simple system for getting more 5-star reviews without feeling awkward about asking.</p>
+        <div class="post-title">Why Google Reviews Matter — And How to Get More of Them</div>
+        <p class="post-excerpt">Reviews are one of the strongest trust signals for local businesses. Customers read them before calling. Here's a simple system for getting more 5-star reviews without feeling awkward about asking.</p>
         <span class="post-read">Read Article</span>
       </div>
     </div>
@@ -306,7 +310,7 @@
       <div class="post-body">
         <div class="post-meta">February 2026 · 5 min read</div>
         <div class="post-title">Stop Paying $50 Per Lead. Here's What Smart Tradesmen Do Instead</div>
-        <p class="post-excerpt">Angi, HomeAdvisor, Thumbtack — they charge you per lead and share it with 4 competitors. There's a smarter way to get customers that costs a fraction of the price.</p>
+        <p class="post-excerpt">Angi, HomeAdvisor, Thumbtack — they charge you per lead and often share it with several other contractors. Here's how your own website fits in — and what it can and can't do.</p>
         <span class="post-read">Read Article</span>
       </div>
     </div>
@@ -322,8 +326,8 @@
       </div>
       <div class="post-body">
         <div class="post-meta">January 2026 · 3 min read</div>
-        <div class="post-title">Why 70% of Your Future Customers Will Find You on a Phone — Not a Computer</div>
-        <p class="post-excerpt">Mobile search has taken over. If your website doesn't look great on a phone, you're losing jobs every single day. Here's what a mobile-friendly site actually means for a trade business.</p>
+        <div class="post-title">Why Most of Your Future Customers Will Find You on a Phone — Not a Computer</div>
+        <p class="post-excerpt">Most people search on their phones. If your website doesn't work well on a phone, many visitors will give up and call someone else. Here's what a mobile-friendly site actually means for a trade business.</p>
         <span class="post-read">Read Article</span>
       </div>
     </div>
@@ -333,9 +337,9 @@
 
 <!-- CTA -->
 <section id="blog-cta">
-  <div class="blog-cta-h2">Ready to Get<br><span>More Calls?</span></div>
-  <p class="blog-cta-sub">We build simple, professional websites for tradesmen across the US. One-time $550. No monthly fees.</p>
-  <a href="/#cta-bottom" class="blog-cta-btn">Get Your Website — $550</a>
+  <div class="blog-cta-h2">Ready for a<br><span>Professional Website?</span></div>
+  <p class="blog-cta-sub">We build simple, professional websites for tradesmen across the US. One-time <span class="reg-only">$550</span><span class="promo-only">$500 (holiday offer, until Dec 31)</span>. No monthly fees.</p>
+  <a href="/#cta-bottom" class="blog-cta-btn">Get Your Website — <span class="reg-only">$550</span><span class="promo-only">$500</span></a>
 </section>
 
 <footer>
@@ -359,11 +363,11 @@
     <div class="article-meta">By One Page Only · Web Design for Home Service Professionals</div>
     <div class="article-body">
       <p>If you've been in the trades for more than five years, you probably built your business the old-fashioned way — referrals, word of mouth, maybe a few flyers. And it worked. But something has changed, and it's changing fast.</p>
-      <p><strong>70% of customers now check a business online before calling — even when they were referred by a friend.</strong> That means if you don't have a website, or if your website looks outdated, you're losing jobs before you ever get a chance to speak to the customer.</p>
+      <p><strong>Most customers now look a business up online before calling — even when they were referred by a friend.</strong> That means if you don't have a website, or if your website looks outdated, you can lose jobs before you ever get a chance to speak to the customer.</p>
       <h2>The Referral Problem</h2>
-      <p>Here's a scenario that happens every single day. A homeowner's pipe bursts. Their neighbor says "Call Mike, he's a great plumber." The homeowner pulls out their phone, searches for Mike's Plumbing — and finds nothing. Or worse, finds a website that looks like it was built in 2008.</p>
+      <p>Here's a scenario that plays out all the time. A homeowner's pipe bursts. Their neighbor says "Call Mike, he's a great plumber." The homeowner pulls out their phone, searches for Mike's Plumbing — and finds nothing. Or worse, finds a website that looks like it was built in 2008.</p>
       <p>What do they do? They scroll down and call the next plumber they find. One who has a professional website, good reviews, and a clear phone number. You just lost that job — and Mike never even knew it happened.</p>
-      <blockquote><p>It's a familiar story: a tradesman relies on referrals for years, then discovers that a competitor with a simple website is getting calls from Google every week — while he gets none.</p></blockquote>
+      <blockquote><p>It's a familiar story: a tradesman relies on referrals for years, then notices that customers who look him up online end up finding a competitor instead.</p></blockquote>
       <h2>What Customers Are Actually Looking For</h2>
       <p>When someone lands on your website, they're asking three questions in about 8 seconds:</p>
       <ul>
@@ -372,14 +376,14 @@
         <li>Can I trust you?</li>
       </ul>
       <p>A good website answers all three instantly. A bad one — or no website at all — sends them straight to your competitor.</p>
-      <h2>The Numbers Don't Lie</h2>
-      <p>According to Google, <strong>76% of people who search for a local business on their phone visit that business within 24 hours.</strong> For service businesses like plumbers and electricians, that means calls. Fast.</p>
-      <p>Every call your website brings in is a job your competitor doesn't get. With an average job value of $300-500, even one or two extra calls a month can pay for the whole website — from customers who found you online while you were sleeping.</p>
+      <h2>What a Website Can Do for You</h2>
+      <p>A website won't replace good work or word of mouth &mdash; it backs them up. When someone hears your name, they can check you out, see your work and <strong>call you in one tap.</strong> Over time, it can also bring calls from people searching Google for your trade in your area.</p>
+      <p>If a typical job is worth $300&ndash;500 to you, even one or two extra jobs can pay for the whole website. Nobody can honestly promise how many calls a website will bring &mdash; but it doesn't take many to cover the cost.</p>
       <h2>It Doesn't Have to Be Complicated</h2>
       <p>You don't need a 20-page website. You don't need a blog. You don't need to post on Instagram every day. <strong>You need one clean, professional page</strong> that tells customers who you are, what you do, where you work, and how to call you.</p>
       <p>That's it. Simple, fast, and effective. You can see a preview in 72 hours and usually be live within 5 business days.</p>
       <div class="article-cta-box">
-        <h3>Ready to Get More Calls?</h3>
+        <h3>Ready for a Professional Website?</h3>
         <p>We build simple, professional websites for tradesmen across the US. One-time $550. No monthly fees. Preview in 72 hours, usually live in 5 business days.</p>
         <a href="/#cta-bottom">Get Your Website Today</a>
       </div>
@@ -397,21 +401,21 @@
     <div class="article-h1">How to Show Up on Google When Someone Searches "Plumber Near Me"</div>
     <div class="article-meta">By One Page Only · Web Design for Home Service Professionals</div>
     <div class="article-body">
-      <p>Every day, thousands of homeowners in your city type "plumber near me" or "electrician near me" into Google. Most of those searches happen at night or on weekends — when something breaks and they need help fast. The question is: do they find you, or your competitor?</p>
-      <p>Local SEO is the process of making sure your business shows up when people search for your trade in your area. It's not magic — it's a set of simple steps that, done right, can put you on the first page of Google within a few months.</p>
+      <p>Every day, homeowners type "plumber near me" or "electrician near me" into Google. Many of those searches happen at night or on weekends — when something breaks and they need help fast. The question is: do they find you, or your competitor?</p>
+      <p>Local SEO is the process of making sure your business shows up when people search for your trade in your area. It's not magic — it's a set of simple steps that, done right, can improve your chances of showing up over a few months. Nobody can guarantee a spot on the first page.</p>
       <h2>Step 1: Get a Professional Website</h2>
-      <p>Google can't rank a business that doesn't have a website. Your website is the foundation of everything. It needs to clearly state your trade, your city, and your services — using the exact words customers type into Google.</p>
+      <p>For &ldquo;near me&rdquo; searches, Google usually shows map listings first &mdash; those come from a free Google Business Profile, which you can set up yourself. Your website supports that profile and shows up in the regular results below the map. It needs to clearly state your trade, your city, and your services &mdash; using the exact words customers type into Google.</p>
       <p>For example, a plumber in Denver should have text on their site that says "Licensed plumber in Denver, CO" — not just "We fix pipes." Google reads the words on your site to understand what you do and where you do it.</p>
       <h2>Step 2: Be Consistent With Your Business Name, Address and Phone</h2>
       <p>Google checks that your business name, address, and phone number (NAP) are identical everywhere they appear online — your website, Facebook page, online directories, etc. Even small differences confuse Google and hurt your ranking.</p>
       <h2>Step 3: Get Reviews</h2>
-      <p>Businesses with more reviews rank higher. It's that simple. After every job, ask your customer to leave a Google review. A simple text message with a direct link works perfectly — and most happy customers are glad to help.</p>
-      <blockquote><p>A clear website plus a steady trickle of new reviews is often enough to start moving up the local results within months — not years.</p></blockquote>
+      <p>Reviews help you stand out, and Google takes them into account in its map listings. Google reviews are collected on your free Google Business Profile, so set that up first. After every job, ask your customer to leave a Google review. A simple text message with a direct link works perfectly — and most happy customers are glad to help.</p>
+      <blockquote><p>A clear website plus a steady trickle of new reviews gives you a solid base. Results build over months, not days.</p></blockquote>
       <h2>How Long Does It Take?</h2>
-      <p>For a brand new website, expect about 12–16 weeks before calls from Google start to pick up — and around 10–15 weeks for a site built with local SEO, like our Pro plan. Until then, your website already works as your presentation for anyone who looks you up. Patience pays off with SEO. Every month it gets better.</p>
+      <p>A brand new website can start bringing calls from Google after about 12&ndash;16 weeks &mdash; and after around 10&ndash;15 weeks for a site built with extra local SEO, like our Pro plan. How many calls depends on your area, your competition and your reviews, and nobody can honestly promise exact numbers. Until then, your website already works as your presentation for anyone who looks you up.</p>
       <div class="article-cta-box">
-        <h3>We Handle the SEO For You</h3>
-        <p>Every website we build is optimized for local search from day one. Websites start at $550 one-time. No monthly fees. <a href="/websites-for-plumbers/" style="color:var(--gold);font-weight:700;">See our websites for plumbers &rarr;</a></p>
+        <h3>We Build Your Website for Local Search</h3>
+        <p>Every website we build has your trade, your city and your services written the way Google expects. Websites start at $550 one-time. No monthly fees. <a href="/websites-for-plumbers/" style="color:var(--gold);font-weight:700;">See our websites for plumbers &rarr;</a></p>
         <a href="/#cta-bottom">Get Your Website Today</a>
       </div>
     </div>
@@ -433,17 +437,17 @@
       <p>This sounds obvious, but you'd be amazed how many websites bury the phone number at the bottom of the page. <strong>Your phone number should be visible the moment someone lands on your site</strong> — ideally in the top navigation bar, and again as a large clickable button in the hero section.</p>
       <p>On mobile, that button should dial you automatically with one tap. Every extra step a customer has to take costs you calls.</p>
       <h2>2. Your Site Loads Too Slowly</h2>
-      <p>If your website takes more than 3 seconds to load, over half of your visitors will leave before it even appears. This is especially true on mobile, where most customers are browsing. A fast-loading site is not optional — it's essential.</p>
+      <p>If your website takes more than a few seconds to load, many visitors will leave before it even appears. This is especially true on mobile, where most customers are browsing. A fast-loading site is not optional — it's essential.</p>
       <h2>3. It Doesn't Look Good on a Phone</h2>
-      <p>70% of local searches happen on mobile devices. If your site isn't optimized for phones — if customers have to pinch and zoom to read it — they will leave immediately and call someone else. Every website we build is designed mobile-first.</p>
+      <p>Most local searches happen on phones. If your site isn't optimized for phones — if customers have to pinch and zoom to read it — they will leave immediately and call someone else. Every website we build is designed mobile-first.</p>
       <h2>4. There's No Clear Call to Action</h2>
       <p>Visitors need to be told what to do. "Call us for a free estimate" is a call to action. "Welcome to our website, we have been serving the community since 1998" is not. <strong>Every section of your site should guide the visitor toward one action: calling you.</strong></p>
       <h2>5. It Doesn't Build Trust</h2>
       <p>Customers call businesses they trust. Trust signals include: a professional design, customer reviews, your license number, photos of your work, and a clear service area. Without these, visitors assume the worst and move on.</p>
-      <blockquote><p>Think about it this way: the same number of visitors, but now with a big call button and your reviews in plain sight. Same traffic — more calls.</p></blockquote>
+      <blockquote><p>Think about it this way: the same number of visitors, but now with a big call button and your reviews in plain sight. Same traffic &mdash; a much better chance they call you.</p></blockquote>
       <div class="article-cta-box">
-        <h3>Get a Website That Actually Gets You Calls</h3>
-        <p>We build websites that are fast, mobile-friendly, and designed to convert visitors into callers. One-time $550. Preview in 72 hours, usually live in 5 business days.</p>
+        <h3>Get a Website That Makes Calling You Easy</h3>
+        <p>We build websites that are fast, mobile-friendly, and designed to make calling you easy. One-time $550. Preview in 72 hours, usually live in 5 business days.</p>
         <a href="/#cta-bottom">Get Your Website Today</a>
       </div>
     </div>
@@ -457,13 +461,13 @@
   </div>
   <div class="article-content">
     <div class="article-eyebrow">Reputation · February 2026 · 4 min read</div>
-    <div class="article-h1">How Google Reviews Can Double Your Calls — And How to Get More of Them</div>
+    <div class="article-h1">Why Google Reviews Matter — And How to Get More of Them</div>
     <div class="article-meta">By One Page Only · Web Design for Home Service Professionals</div>
     <div class="article-body">
-      <p>When a homeowner searches for a plumber or electrician and sees two options — one with 3 reviews and one with 47 reviews — they call the one with 47. Every time. Reviews are the single most powerful trust signal for local service businesses, and most tradesmen are leaving them on the table.</p>
+      <p>When a homeowner searches for a plumber or electrician and sees two options — one with 3 reviews and one with 47 reviews — most people lean toward the one with 47. Reviews are one of the most powerful trust signals for local service businesses, and many tradesmen are leaving them on the table.</p>
       <h2>Why Reviews Matter So Much</h2>
-      <p>Google uses review count and rating as a major factor in local search rankings. More reviews = higher ranking = more visibility = more calls. It's a compounding advantage — the more reviews you have, the more calls you get, the more opportunities you have to get more reviews.</p>
-      <p><strong>Businesses with 10+ Google reviews get 2-3x more clicks than those with fewer than 10.</strong> And businesses with 50+ reviews dominate their local market.</p>
+      <p>Customers read reviews before they call, and Google takes them into account in its local map listings. Reviews live on your free Google Business Profile &mdash; if you don't have one yet, set it up first. The more honest, good reviews you collect, the easier it is for new customers to trust you.</p>
+      <p><strong>You don't need hundreds.</strong> A steady stream of real reviews over time matters more than a sudden burst.</p>
       <h2>The Simple System for Getting Reviews</h2>
       <p>The trick is to ask at the right moment — right after you finish a job and the customer is happy. Here's a simple script:</p>
       <blockquote><p>"Hey, I'm glad everything worked out. If you have a minute, a Google review would really help my business. I'll text you a link right now — it takes about 30 seconds."</p></blockquote>
@@ -471,12 +475,7 @@
       <h2>What to Do With Bad Reviews</h2>
       <p>Always respond to reviews — good and bad. For good reviews, a simple thank you shows you care. For bad reviews, respond calmly and professionally. Offer to make it right. Other customers will see how you handle problems, and it builds trust.</p>
       <h2>How Many Reviews Do You Need?</h2>
-      <ul>
-        <li>5+ reviews: You start to look credible</li>
-        <li>15+ reviews: You start ranking in the top results locally</li>
-        <li>30+ reviews: You become the dominant choice in your area</li>
-        <li>50+ reviews: Almost untouchable in your local market</li>
-      </ul>
+      <p>There's no magic number &mdash; it depends on how many reviews the other businesses in your area have. A good first goal: more recent reviews than the competitors you usually go up against, and a few new ones every month after that.</p>
       <div class="article-cta-box">
         <h3>Get a Website That Shows Off Your Reviews</h3>
         <p>Our Pro + Local SEO plan includes a dedicated reviews section on your website. Show customers why you're the best choice before they even call. One-time $800.</p>
@@ -503,15 +502,15 @@
       <p><strong>That's $7,200 per year to convert 3-4 customers per month.</strong> Customers who probably expect the lowest price because they got 5 quotes.</p>
       <h2>What a Website Does Differently</h2>
       <p>When a customer finds you through your own website on Google, the dynamic is completely different. They searched, they found you, they liked what they saw, and they called you. They're not comparing you to 4 other people. They chose you.</p>
-      <p>These customers are warmer, more likely to hire you at your real price, and more likely to leave a review afterward. The quality of a lead from your own website is dramatically higher than a paid lead from a directory.</p>
+      <p>These customers are warmer, more likely to hire you at your real price, and more likely to leave a review afterward. A lead from your own website is often better than a shared lead from a directory.</p>
       <h2>The Math on a Website</h2>
-      <p>A website costs $550 one time. If it gets you just 2 extra jobs per month at an average of $400 per job, that's $800 per month in new revenue. Your website pays for itself in less than one month — and then it keeps working for free, every month, for years.</p>
-      <blockquote><p>Picture a contractor spending $4,000 a year on shared leads. A $550 website costs less than a dozen of those leads — and it keeps bringing in customers who chose him, not the lowest bidder.</p></blockquote>
+      <p>A website costs $550 one time, plus about $100 a year for domain and hosting after the first year. If a typical job is worth $400 to you, two extra jobs cover the whole cost. Nobody can honestly promise how many jobs a website will bring &mdash; calls from Google build over months &mdash; but the bar to break even is low.</p>
+      <blockquote><p>Picture a contractor spending $4,000 a year on shared leads. A $550 website costs less than a dozen of those leads — and every customer it does bring in chose him, not the lowest bidder.</p></blockquote>
       <h2>The Long Game</h2>
-      <p>Paid leads stop the moment you stop paying. Your website keeps working whether you're on the job, asleep, or on vacation. It's an asset that builds over time — ranking higher, getting more reviews, attracting more customers — while you focus on doing great work.</p>
+      <p>Paid leads stop the moment you stop paying. Your website stays online whether you're on the job, asleep, or on vacation &mdash; and it's yours. Many contractors keep using lead platforms too; a website simply gives you one source of calls you own, with no per-lead fees.</p>
       <div class="article-cta-box">
-        <h3>One Payment. Lifetime of Leads.</h3>
-        <p>Stop renting leads. Start owning your pipeline. A professional website for $550, one time. No monthly fees. No lead sharing. Just customers who chose you.</p>
+        <h3>Your Own Website. No Per-Lead Fees.</h3>
+        <p>A professional website for $550, one time, plus about $100 a year for domain and hosting after the first year. No monthly fees. No lead sharing.</p>
         <a href="/#cta-bottom">Get Your Website Today</a>
       </div>
     </div>
@@ -525,14 +524,14 @@
   </div>
   <div class="article-content">
     <div class="article-eyebrow">Mobile · January 2026 · 3 min read</div>
-    <div class="article-h1">Why 70% of Your Future Customers Will Find You on a Phone</div>
+    <div class="article-h1">Why Most of Your Future Customers Will Find You on a Phone</div>
     <div class="article-meta">By One Page Only · Web Design for Home Service Professionals</div>
     <div class="article-body">
       <p>Think about the last time you needed a service — a plumber, a handyman, a painter. Did you sit down at a desktop computer to search? Probably not. You grabbed your phone, typed a quick search, and called the first business that looked trustworthy.</p>
       <p>Your customers are doing exactly the same thing. And if your website isn't built for mobile, they're calling someone else.</p>
       <h2>What the Numbers Say</h2>
-      <p>According to Google, over 70% of local service searches now happen on mobile devices. For emergency services like plumbers and electricians, that number is even higher — because when something breaks, people grab their phone immediately.</p>
-      <p><strong>If your website isn't mobile-friendly, you're invisible to the majority of your potential customers.</strong></p>
+      <p>Most local service searches now happen on phones. For emergency services like plumbers and electricians, that's even more true — because when something breaks, people grab their phone immediately.</p>
+      <p><strong>If your website isn't mobile-friendly, most of your potential customers will have a hard time using it.</strong></p>
       <h2>What "Mobile-Friendly" Actually Means</h2>
       <p>A mobile-friendly website isn't just a desktop website that shrinks down. It's designed from the ground up for small screens. That means:</p>
       <ul>
