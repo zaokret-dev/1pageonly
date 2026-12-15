@@ -29,6 +29,15 @@
     one: 'Double‑tap the picture or tap + to zoom in, double‑tap again or tap − to zoom out',
     zoomed: 'Move the photo with your finger · double‑tap or tap − to zoom out'
   };
+  var SHORT = MOUSE ? {
+    many: '← → for more · double-click to zoom',
+    one: 'Double-click to zoom',
+    zoomed: 'Drag to move · double-click to zoom out'
+  } : {
+    many: 'Swipe for more · double‑tap to zoom',
+    one: 'Double‑tap to zoom',
+    zoomed: 'Drag to move · double‑tap to zoom out'
+  };
 
   var CSS = [
     '.pv{position:fixed;inset:0;z-index:2147483000;background:#0a1322;display:none;flex-direction:column;color:#fff;font-family:Manrope,Arial,sans-serif;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .22s ease;user-select:none;-webkit-user-select:none}',
@@ -60,6 +69,19 @@
     '@media (hover:hover) and (pointer:fine){.pv.multi .pv-nav{display:flex}.pv.zoomed .pv-nav{display:none}}',
     '.pv-close:hover,.pv-nav:hover{border-color:#F08A3C;color:#F08A3C}',
     '.pv-close:focus-visible,.pv-nav:focus-visible,.pv-zbtn:focus-visible{outline:3px solid #F08A3C;outline-offset:2px}',
+    '.pv-hs{display:none}',
+    '@media (orientation:landscape) and (max-height:540px){' +
+      '.pv{flex-direction:row}' +
+      '.pv-slide{padding:8px 4px 8px 8px}' +
+      '.pv-bar{width:150px;justify-content:center;gap:.5rem;padding:60px 10px calc(10px + env(safe-area-inset-bottom)) 6px;padding-right:calc(10px + env(safe-area-inset-right))}' +
+      '.pv-row{flex-direction:column;gap:.35rem;min-height:0}' +
+      '.pv-cap{font-size:1.35rem}' +
+      '.pv-zoom{margin-left:0}' +
+      '.pv-zbtn{width:40px;height:40px}' +
+      '.pv-help{font-size:.74rem;line-height:1.35}' +
+      '.pv-hl{display:none}.pv-hs{display:inline}' +
+      '.pv-close{top:8px;right:calc(8px + env(safe-area-inset-right));width:44px;height:44px;font-size:28px}' +
+    '}',
     '[data-zoom-src],img[data-zoom]{touch-action:manipulation}',
     'img[data-zoom]{cursor:zoom-in}',
     '@media (prefers-reduced-motion:reduce){.pv{transition:none}}'
@@ -173,7 +195,8 @@
   }
   function state() {
     var z = ov.classList.contains('zoomed');
-    help.textContent = z ? TXT.zoomed : (items.length > 1 ? TXT.many : TXT.one);
+    var k = z ? 'zoomed' : (items.length > 1 ? 'many' : 'one');
+    help.innerHTML = '<span class="pv-hl">' + TXT[k] + '</span><span class="pv-hs">' + SHORT[k] + '</span>';
     zin.disabled = z; zout.disabled = !z;
   }
 
